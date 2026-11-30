@@ -1,0 +1,180 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
+    "meta": {
+        "version": "PLCN_v3",
+        "update_url": null
+    },
+    "exported_at": "2026-11-30T17:48:23+00:00",
+    "name": "The Riftbreaker",
+    "author": "gamer@users.noreply.github.com",
+    "uuid": "87e2540f-d6aa-4a5d-9d84-2b6f14cce2f4",
+    "description": "The Riftbreaker co-op dedicated server. Choose Open Campaign, Story Campaign, Survival, Existing Save, or Manual in Startup. Open Campaign lets you choose your starting biome and build the Prime Rift Station at your own pace. Story Campaign follows Ashley and Mr. Riggs from the Tropical Zone. Survival defends a base against escalating enemy waves. Existing Save opens the slot you name. The world pauses when empty by default in the managed profiles.",
+    "icon": null,
+    "tags": [
+        "steamcmd"
+    ],
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "Wine staging (Linux amd64)": "ghcr.io/pelican-eggs/yolks:wine_staging"
+    },
+    "file_denylist": [],
+    "startup_commands": {
+        "Open Campaign": "cd /home/container/server/bin && WINEPATH=\"$(winepath -w /home/container/server)\" SteamAppId=780310 wine ./DedicatedServer.exe cli=1 config=riftbreaker-open.cfg",
+        "Story Campaign": "cd /home/container/server/bin && WINEPATH=\"$(winepath -w /home/container/server)\" SteamAppId=780310 wine ./DedicatedServer.exe cli=1 config=riftbreaker-story.cfg",
+        "Survival": "cd /home/container/server/bin && WINEPATH=\"$(winepath -w /home/container/server)\" SteamAppId=780310 wine ./DedicatedServer.exe cli=1 config=riftbreaker-survival.cfg",
+        "Existing Save": "cd /home/container/server/bin && WINEPATH=\"$(winepath -w /home/container/server)\" SteamAppId=780310 wine ./DedicatedServer.exe cli=1 config=riftbreaker-save.cfg",
+        "Manual": "cd /home/container/server/bin && WINEPATH=\"$(winepath -w /home/container/server)\" SteamAppId=780310 wine ./DedicatedServer.exe cli=1 config=riftbreaker-manual.cfg"
+    },
+    "config": {
+        "files": "{\n  \"server/riftbreaker-open.cfg\": {\n    \"parser\": \"file\",\n    \"create_file\": false,\n    \"find\": {\n      \"set server_name \": \"set server_name \\\"{{env.RB_NAME}}\\\"\",\n      \"set server_max_players_count \": \"set server_max_players_count \\\"{{env.RB_PLAYERS}}\\\"\",\n      \"set server_pause_game_when_empty \": \"set server_pause_game_when_empty \\\"{{env.RB_PAUSE_EMPTY}}\\\"\",\n      \"set server_broadcast_enabled \": \"set server_broadcast_enabled \\\"{{env.RB_BROADCAST}}\\\"\",\n      \"set disable_steam \": \"set disable_steam \\\"{{env.RB_DISABLE_STEAM}}\\\"\",\n      \"set mission \": \"set mission \\\"campaigns/open/headquarters_{{env.RB_BIOME}}\\\"\",\n      \"set difficulty \": \"set difficulty \\\"{{env.RB_DIFFICULTY}}\\\"\"\n    }\n  },\n  \"server/riftbreaker-story.cfg\": {\n    \"parser\": \"file\",\n    \"create_file\": false,\n    \"find\": {\n      \"set server_name \": \"set server_name \\\"{{env.RB_NAME}}\\\"\",\n      \"set server_max_players_count \": \"set server_max_players_count \\\"{{env.RB_PLAYERS}}\\\"\",\n      \"set server_pause_game_when_empty \": \"set server_pause_game_when_empty \\\"{{env.RB_PAUSE_EMPTY}}\\\"\",\n      \"set server_broadcast_enabled \": \"set server_broadcast_enabled \\\"{{env.RB_BROADCAST}}\\\"\",\n      \"set disable_steam \": \"set disable_steam \\\"{{env.RB_DISABLE_STEAM}}\\\"\",\n      \"set difficulty \": \"set difficulty \\\"coop_campaign_{{env.RB_DIFFICULTY}}\\\"\"\n    }\n  },\n  \"server/riftbreaker-survival.cfg\": {\n    \"parser\": \"file\",\n    \"create_file\": false,\n    \"find\": {\n      \"set server_name \": \"set server_name \\\"{{env.RB_NAME}}\\\"\",\n      \"set server_max_players_count \": \"set server_max_players_count \\\"{{env.RB_PLAYERS}}\\\"\",\n      \"set server_pause_game_when_empty \": \"set server_pause_game_when_empty \\\"{{env.RB_PAUSE_EMPTY}}\\\"\",\n      \"set server_broadcast_enabled \": \"set server_broadcast_enabled \\\"{{env.RB_BROADCAST}}\\\"\",\n      \"set disable_steam \": \"set disable_steam \\\"{{env.RB_DISABLE_STEAM}}\\\"\",\n      \"set mission \": \"set mission \\\"survival/{{env.RB_SURVIVAL_BIOME}}\\\"\",\n      \"set difficulty \": \"set difficulty \\\"coop_{{env.RB_DIFFICULTY}}\\\"\"\n    }\n  },\n  \"server/riftbreaker-save.cfg\": {\n    \"parser\": \"file\",\n    \"create_file\": false,\n    \"find\": {\n      \"set server_name \": \"set server_name \\\"{{env.RB_NAME}}\\\"\",\n      \"set server_max_players_count \": \"set server_max_players_count \\\"{{env.RB_PLAYERS}}\\\"\",\n      \"set server_pause_game_when_empty \": \"set server_pause_game_when_empty \\\"{{env.RB_PAUSE_EMPTY}}\\\"\",\n      \"set server_broadcast_enabled \": \"set server_broadcast_enabled \\\"{{env.RB_BROADCAST}}\\\"\",\n      \"set disable_steam \": \"set disable_steam \\\"{{env.RB_DISABLE_STEAM}}\\\"\",\n      \"set mission_save \": \"set mission_save \\\"{{env.RB_SAVE}}\\\"\"\n    }\n  }\n}",
+        "startup": "{\n    \"done\": \"ServerGameplayState\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -euo pipefail\n\nvolume=/mnt/server\nexport HOME=\"$volume\"\nsteamcmd=\"$volume/.steamcmd\"\nserver=\"$volume/server\"\nmkdir -p \"$steamcmd\" \"$server/steamapps\"\n\narchive=$(mktemp)\ntrap 'rm -f -- \"$archive\"' EXIT\ncurl --fail --silent --show-error --location --retry 2 --max-time 120 \\\n  --output \"$archive\" \\\n  https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz\ntar -xzf \"$archive\" -C \"$steamcmd\"\ncd \"$steamcmd\"\n# Prime the app metadata on a cold anonymous SteamCMD session.\ntimeout 900 ./steamcmd.sh +@sSteamCmdForcePlatformType windows \\\n  +force_install_dir \"$server\" +login anonymous +app_info_update 1 \\\n  +app_info_print 4114030 +app_update 4114030 validate +quit\nif [[ ! -f \"$server/bin/DedicatedServer.exe\" ]]; then\n  echo 'App 4114030 did not install bin/DedicatedServer.exe.' >&2\n  exit 1\nfi\n\n# The tool is installed as 4114030, but Steamworks uses the game App ID.\nfor dir in \"$server\" \"$server/bin\"; do\n  appid_file=\"$dir/steam_appid.txt\"\n  if [[ ! -e \"$appid_file\" && ! -L \"$appid_file\" ]]; then\n    (set -o noclobber; printf '%s\\n' '780310' > \"$appid_file\")\n  fi\ndone\n\nseed_config() {\n  local file=\"$server/$1\"\n  shift\n  if [[ ! -e \"$file\" && ! -L \"$file\" ]]; then\n    (umask 077; set -o noclobber; printf '%s\\n' \\\n      'set app_mode \"server\"' \\\n      'set server_name \"Riftbreaker LAN Test\"' \\\n      'set server_max_players_count \"4\"' \\\n      'set server_pause_game_when_empty \"1\"' \\\n      'set server_broadcast_enabled \"0\"' \\\n      'set disable_steam \"1\"' \\\n      \"$@\" > \"$file\")\n  fi\n}\n\nseed_config riftbreaker-open.cfg 'set campaign \"open/open\"' \\\n  'set mission \"campaigns/open/headquarters_desert\"' 'set difficulty \"normal\"'\nseed_config riftbreaker-story.cfg 'set campaign \"mp_story/mp_story\"' \\\n  'set difficulty \"coop_campaign_normal\"'\nseed_config riftbreaker-survival.cfg 'set campaign \"mp_survival/mp_survival\"' \\\n  'set mission \"survival/jungle\"' 'set difficulty \"coop_normal\"'\nseed_config riftbreaker-save.cfg 'set mission_save \"\"'\nseed_config riftbreaker-manual.cfg 'set campaign \"open/open\"' \\\n  'set mission \"campaigns/open/headquarters_desert\"' 'set difficulty \"normal\"'\n",
+            "container": "ghcr.io/pelican-eggs/installers@sha256:254ae31e8c15139f07eeb34ab3fc87ba556eac3b41d4abc12d3cf4f19e69af33",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Difficulty",
+            "description": "Applies to new worlds. The egg maps the choice to each mode's game-specific setting.",
+            "env_variable": "RB_DIFFICULTY",
+            "default_value": "normal",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:easy,normal,hard,brutal"
+            ],
+            "sort": 2
+        },
+        {
+            "name": "Disable Steam networking",
+            "description": "1 uses Direct IP with primary allocation 6321. 0 selects Steam networking. Stock Wine Steam startup is pending testing.",
+            "env_variable": "RB_DISABLE_STEAM",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:0,1"
+            ],
+            "sort": 4
+        },
+        {
+            "name": "Max players",
+            "description": "Officially supported co-op limit is four.",
+            "env_variable": "RB_PLAYERS",
+            "default_value": "4",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "integer",
+                "between:1,4"
+            ],
+            "sort": 3
+        },
+        {
+            "name": "Open Campaign starting biome",
+            "description": "Used by the Open Campaign startup command.",
+            "env_variable": "RB_BIOME",
+            "default_value": "desert",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:jungle,metallic,acid,ice,swamp,caverns,desert"
+            ],
+            "sort": 9
+        },
+        {
+            "name": "Pause when empty",
+            "description": "1 pauses simulation when the last player leaves. 0 keeps it running.",
+            "env_variable": "RB_PAUSE_EMPTY",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:0,1"
+            ],
+            "sort": 5
+        },
+        {
+            "name": "Save slot",
+            "description": "Used by Existing Save. Enter the exact slot name shown in the game. Use the Manual profile for names containing unsupported characters.",
+            "env_variable": "RB_SAVE",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "nullable",
+                "string",
+                "max:128",
+                "regex:/\\A[\\p{L}\\p{M}\\p{N} _.,'()!&+@#-]+\\z/u"
+            ],
+            "sort": 6
+        },
+        {
+            "name": "Server browser broadcast",
+            "description": "Keep at 0 for Direct IP. A value of 1 requests public listing in Steam mode, which is pending testing.",
+            "env_variable": "RB_BROADCAST",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:0,1"
+            ],
+            "sort": 7
+        },
+        {
+            "name": "Server name",
+            "description": "Name shown to players. Set passwords in the active game config file.",
+            "env_variable": "RB_NAME",
+            "default_value": "Riftbreaker LAN Test",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "string",
+                "max:128",
+                "regex:/\\A[\\p{L}\\p{M}\\p{N} _.,'()!&+@#-]+\\z/u"
+            ],
+            "sort": 8
+        },
+        {
+            "name": "Survival starting biome",
+            "description": "Used by the Survival startup command.",
+            "env_variable": "RB_SURVIVAL_BIOME",
+            "default_value": "jungle",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:jungle,acid,desert,magma,ice,metallic,caverns,swamp,swamp_lakes"
+            ],
+            "sort": 1
+        },
+        {
+            "name": "Winetricks run",
+            "description": "Wine prerequisites installed by the stock Yolk.",
+            "env_variable": "WINETRICKS_RUN",
+            "default_value": "vcrun2022 d3dcompiler_47",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": [
+                "required",
+                "string"
+            ],
+            "sort": 10
+        }
+    ]
+}

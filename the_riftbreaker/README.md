@@ -1,80 +1,65 @@
 # The Riftbreaker
 
-This egg installs EXOR Studios' dedicated co-op server and runs it under
-Wine on Linux amd64. Game clients use Steam app `780310`. SteamCMD
-downloads the dedicated tool, app `4114030`, directly into the server
-volume. See [EXOR's dedicated server guide](https://www.exorstudios.com/blog/rb-dedicated-setup).
+This egg installs EXOR Studios' dedicated co-op server with SteamCMD and runs it
+on Linux amd64 using Pelican's stock `wine_staging` image. SteamCMD installs
+dedicated server app `4114030`. Steamworks uses the game App ID `780310`.
+[EXOR's dedicated server guide](https://www.exorstudios.com/blog/rb-dedicated-setup)
 
 ## Install
 
-Import [egg-the-riftbreaker.json](egg-the-riftbreaker.json) into Pelican.
-This draft depends on the official image from [Yolks #387](https://github.com/pelican-eggs/yolks/pull/387).
-For a disposable test before publication, build that Yolk and use an
-exact local image reference on the test instance.
+Import [egg-the-riftbreaker.json](egg-the-riftbreaker.json) into Pelican and
+create a server on a Linux amd64 Wings node. For Direct IP, assign UDP `6321`
+as the primary allocation.
 
-The installer requests Windows depot metadata explicitly before
-`app_update`. A cold anonymous SteamCMD run could sign in successfully
-but exit with `Missing configuration` if it never fetched the app record.
-The targeted metadata request fixed that failure. The installer checks
-for `DedicatedServer.exe` before seeding a config and preserves an
-existing manual config.
+The installer fetches Windows depot metadata before `app_update` and checks for
+`DedicatedServer.exe` before creating the initial configs. It also seeds
+`steam_appid.txt` in the install root and `bin` when those files are absent.
+The stock Wine image runs Winetricks with `vcrun2022 d3dcompiler_47` and keeps
+the prefix in `/home/container/.wine`. The first launch can take several
+minutes. Pelican marks the server Running when it logs `ServerGameplayState`.
 
-The image-owned launcher prepares a persistent Wine prefix on the
-first start. That can take several minutes. The Pelican startup marker
-is `ServerGameplayState`. For a clean stop, use the Panel Stop action.
+## Startup
 
-## Configure the server
+| Profile | Config file | Behavior |
+| --- | --- | --- |
+| Open Campaign | `server/riftbreaker-open.cfg` | Starts a new Open Campaign. Defaults to the Radioactive Desert on Normal. |
+| Story Campaign | `server/riftbreaker-story.cfg` | Starts the guided campaign in the Tropical Zone. |
+| Survival | `server/riftbreaker-survival.cfg` | Starts a base-defense mission in the selected biome. |
+| Existing Save | `server/riftbreaker-save.cfg` | Opens an existing slot. Enter its exact name in **Save slot** before starting. |
+| Manual | `server/riftbreaker-manual.cfg` | Uses the operator-edited config as-is. |
 
-| Startup setting | Behavior |
-| --- | --- |
-| Config source | Panel renders `server/riftbreaker-panel.cfg`. Manual mode reads `server/riftbreaker.cfg`. |
-| Server name | Display name for the session. |
-| Players | One to four. Four is the default. |
-| Pause when empty | Pauses the world when all players leave. Enabled by default. |
-| Networking | Direct IP or Steam. |
-| Steam browser broadcast | Requests listing in Steam mode. Disabled by default. |
-| World mode | Open Campaign, Story Campaign, Survival, or Existing Save. |
-| Starting biome | Used by Open Campaign and Survival. |
-| Difficulty | Easy, Normal, Hard, or Brutal in the mode's native format. |
-| Save slot | Exact save name used only for Existing Save. |
+Wings updates the managed files before startup with the Panel values for
+server name, player limit, pause when empty, networking and broadcast. It
+also applies the Open Campaign and Survival biomes, formats difficulty for
+each new-world profile, and writes the save name for Existing Save. The
+installer seeds the lines Wings needs to match. Restore any managed line
+you remove if you want Wings to keep updating it.
 
-- **Open Campaign** skips the story and starts in a chosen biome. The
-  default is the Radioactive Desert on Normal.
-- **Story Campaign** follows the guided co-op campaign and starts in the
-  Tropical Zone. The starting-biome field does not apply.
-- **Survival** runs a base-defense mission in the selected biome.
-- **Existing Save** opens the named slot. Leave its name exactly as the game
-  reports it.
+Set join and RCON passwords in the active config file, and keep configs and
+backups private. Keep the Wings volume, including `.wine`, to retain saves
+and the Wine prefix across starts.
 
-For Panel mode, add optional `join_password` or `rcon_password` keys to
-`server/riftbreaker-secrets.json`. The sample configuration has no
-passwords. Keep the config, volume and backups private. Manual mode
-expects networking in the file to match the Panel networking choice.
+## Networking
 
-## Join and preserve saves
-
-- **Steam** uses the server's current `steamid:` identity. In the
-  game console, use `connect "steamid:SERVER_ID"`. Use the value
-  logged after startup because the anonymous identity can change on
-  restart. Enable broadcast to request an in-game listing.
-- **Direct IP** requires UDP `6321` as the primary allocation. Test
-  reachability from the intended client network. This build's console
-  uses a typed identity, for example `connect "ip:203.0.113.10:6321"`.
-- Persist the Wings volume across image changes. Campaign saves, the
-  profile and local settings sit under `.wine-riftbreaker`. Keep
-  complete save sets and selected configs in backups. Exclude the
-  vendor depots, Wine runtime and earlier archive files.
+- **Direct IP:** Set **Disable Steam networking** to `1`, keep broadcast at
+  `0`, and use UDP `6321` as the primary allocation. Verify reachability
+  from the client network before advertising the server.
+- **Steam:** Set **Disable Steam networking** to `0`. Broadcast `1` requests
+  a public listing. If joining by Steam ID, use the server identity reported
+  after startup, as it can change on restart.
+- In **Manual**, set networking and broadcast in the config file itself.
 
 ## Qualification
 
-| Check | Result |
-| --- | --- |
-| Exact image payload | Built on Linux amd64. The launcher and renderer passed read-only, unprivileged tests. |
-| Native Panel export | Panel 1.0.0-rc.4 imported, validated and re-exported all ten settings. It rejected ten invalid inputs. |
-| Cold install | First-pass install succeeded with the corrected metadata request on Wings 1.0.0-rc.3 and Steam tool build `22623747`. |
-| Runtime with local Yolk | Fresh Normal Story entered gameplay, paused empty and wrote its initial campaign save. A preceding trial stopped and reopened its existing save. |
-| Real Steam-ID join | Confirmed on the preceding local-image trial. |
-| Official image, public browser, offsite Direct IP | Still pending independent acceptance. |
+A new Wings server with a clean volume completed installation and launched
+Open Campaign on stock `wine_staging`. The log showed `ServerGameplayState`,
+the ice biome on Hard, empty-world pause, and a completed save. Wings wrote
+the selected values to all four managed configs and the Manual config
+retained its seeded values. Story Campaign, Survival, and Existing Save
+were checked at the config-file level in this run.
 
-OpenAI Codex assisted with implementation, testing and documentation under
+A Steam-mode client join, public Steam browser listing, and offsite Direct IP
+remain to be independently verified on the stock image.
+
+OpenAI Codex assisted with implementation, testing, and documentation under
 the submitting operator's direction.

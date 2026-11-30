@@ -128,6 +128,7 @@
 * [The Isle](the_isle)
   * [Evrima](the_isle/evrima)
 * [The Front](thefront)
+* [The Riftbreaker](the_riftbreaker)
 * [The Ship: Murder Party](the_ship)
 * [Tower Unite](tower_unite)
 * [Truck Simulator](truck-simulator)

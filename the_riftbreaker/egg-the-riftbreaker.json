@@ -1,0 +1,174 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL",
+    "meta": {
+        "version": "PLCN_v3",
+        "update_url": null
+    },
+    "exported_at": "2026-11-30T03:25:07+00:00",
+    "name": "The Riftbreaker",
+    "author": "gamer@users.noreply.github.com",
+    "uuid": "87e2540f-d6aa-4a5d-9d84-2b6f14cce2f4",
+    "description": "The Riftbreaker co-op dedicated server. Open Campaign lets you choose your starting biome, explore at your own pace, and build the Prime Rift Station without story missions. Story Campaign follows Ashley and Mr. Riggs through guided missions and starts in the Tropical Zone. Survival is a focused base-defense run against escalating enemy waves. Existing Save resumes the slot you name. The world pauses when empty by default. Set the world type in Startup.",
+    "icon": null,
+    "tags": [
+        "steamcmd"
+    ],
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "Riftbreaker Yolk (Linux amd64)": "ghcr.io/pelican-eggs/games:riftbreaker"
+    },
+    "file_denylist": [],
+    "startup_commands": {
+        "Default": "exec /usr/local/libexec/riftbreaker/riftbreaker-start.sh"
+    },
+    "config": {
+        "files": "{}",
+        "startup": "{\n    \"done\": \"ServerGameplayState\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -euo pipefail\n\nvolume=${RIFTBREAKER_VOLUME:-/mnt/server}\nexport HOME=\"$volume\"\nmkdir -p \"$volume/server/steamapps\"\n\nsteamcmd=\"$volume/.steamcmd\"\nmkdir -p \"$steamcmd\"\narchive=$(mktemp)\ntrap 'rm -f -- \"$archive\"' EXIT\ncurl --fail --silent --show-error --location --retry 2 --max-time 120 \\\n  --output \"$archive\" \\\n  https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz\ntar -xzf \"$archive\" -C \"$steamcmd\"\ncd \"$steamcmd\"\n# Explicitly request this app's details before installation. A cold cache\n# can lack its Windows depot metadata even after the bulk app-info refresh.\ntimeout 900 ./steamcmd.sh +@sSteamCmdForcePlatformType windows \\\n  +force_install_dir \"$volume/server\" +login anonymous +app_info_update 1 \\\n  +app_info_print 4114030 +app_update 4114030 validate +quit\nif [[ ! -f \"$volume/server/bin/DedicatedServer.exe\" ]]; then\n  echo 'App 4114030 did not install bin/DedicatedServer.exe.' >&2\n  exit 1\nfi\n\nif [[ ! -e \"$volume/server/riftbreaker.cfg\" ]]; then\n  (umask 077; set -o noclobber; cat > \"$volume/server/riftbreaker.cfg\" <<'RIFTBREAKER_CONFIG'\nset app_mode \"server\"\nset server_name \"Riftbreaker LAN Test\"\nset server_broadcast_enabled \"0\"\nset server_pause_game_when_empty \"1\"\nset server_max_players_count \"4\"\nset disable_steam \"1\"\n\nset campaign \"open/open\"\nset mission \"campaigns/open/headquarters_desert\"\nset difficulty \"normal\"\nRIFTBREAKER_CONFIG\n  )\nfi\n",
+            "container": "ghcr.io/pelican-eggs/installers@sha256:254ae31e8c15139f07eeb34ab3fc87ba556eac3b41d4abc12d3cf4f19e69af33",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Config source",
+            "description": "panel generates a separate config. manual uses server/riftbreaker.cfg without rewriting it.",
+            "env_variable": "RB_CONFIG_MODE",
+            "default_value": "panel",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:panel,manual"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Difficulty",
+            "description": "Applies to new worlds. The egg maps the choice to each mode's game-specific setting.",
+            "env_variable": "RB_DIFFICULTY",
+            "default_value": "normal",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:easy,normal,hard,brutal"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Max players",
+            "description": "Officially supported co-op limit is four.",
+            "env_variable": "RB_PLAYERS",
+            "default_value": "4",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "integer",
+                "between:1,4"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Networking",
+            "description": "direct uses a primary allocation of 6321. steam uses Steam networking and requires separate qualification.",
+            "env_variable": "RB_NETWORK",
+            "default_value": "direct",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:direct,steam"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Pause when empty",
+            "description": "1 pauses simulation when the last player leaves. 0 keeps it running.",
+            "env_variable": "RB_PAUSE_EMPTY",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:0,1"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Save slot",
+            "description": "For world mode save, enter the exact slot name displayed by the game.",
+            "env_variable": "RB_SAVE",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "nullable",
+                "string",
+                "max:128"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Server browser broadcast",
+            "description": "1 lists a Steam-mode server. 0 disables listing.",
+            "env_variable": "RB_BROADCAST",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:0,1"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Server name",
+            "description": "Display name shown to players. Set passwords in server/riftbreaker-secrets.json.",
+            "env_variable": "RB_NAME",
+            "default_value": "Riftbreaker LAN Test",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "string",
+                "max:128"
+            ],
+            "sort": null
+        },
+        {
+            "name": "Starting biome",
+            "description": "Leave blank for the mode default. magma and swamp_lakes are survival-only. Story and save ignore this field.",
+            "env_variable": "RB_BIOME",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "nullable",
+                "in:jungle,metallic,acid,ice,swamp,caverns,desert,magma,swamp_lakes"
+            ],
+            "sort": null
+        },
+        {
+            "name": "World mode",
+            "description": "open: choose a starting biome and build the Prime Rift Station at your own pace. story: follow the guided campaign from the Tropical Zone. survival: defend your base against escalating waves. save: load the exact existing slot you enter below.",
+            "env_variable": "RB_WORLD",
+            "default_value": "open",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "in:open,story,survival,save"
+            ],
+            "sort": null
+        }
+    ]
+}

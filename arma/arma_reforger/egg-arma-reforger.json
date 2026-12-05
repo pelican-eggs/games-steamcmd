@@ -19,7 +19,7 @@
         "ghcr.io/parkervcp/steamcmd:debian": "ghcr.io/parkervcp/steamcmd:debian"
     },
     "file_denylist": [],
-    "startup": "sed -i 's/\"true\"/true/g; s/\"false\"/false/g' config.json; ./ArmaReforgerServer -gproj ./addons/data/ArmaReforger.gproj -config ./config.json -profile ./profile -backendlog -nothrow -listScenarios -logStats $(({{LOG_INTERVAL}}*1000)) -maxFPS {{MAX_FPS}} -addonTempDir ./tmp",
+    "startup": "sed -i 's/\"true\"/true/g; s/\"false\"/false/g' config.json; ./ArmaReforgerServer -gproj ./addons/data/ArmaReforger.gproj -config ./config.json -profile ./profile -backendlog -nothrow -listScenarios -logStats $(({{LOG_INTERVAL}}*1000)) -logTime {{LOG_TIME}} -maxFPS {{MAX_FPS}} -addonTempDir ./tmp",
     "config": {
         "files": "{\n    \"config.json\": {\n        \"parser\": \"json\",\n        \"find\": {\n            \"bindAddress\": \"0.0.0.0\",\n            \"bindPort\": \"{{server.allocations.default.port}}\",\n            \"publicAddress\": \"{{server.allocations.default.ip}}\",\n            \"publicPort\": \"{{server.allocations.default.port}}\",\n            \"game.name\": \"{{server.environment.SERVER_NAME}}\",\n            \"game.password\": \"{{server.environment.SERVER_PASS}}\",\n            \"game.passwordAdmin\": \"{{server.environment.ADMIN_PASS}}\",\n            \"game.scenarioId\": \"{{server.environment.SCENARIO_ID}}\",\n            \"game.maxPlayers\": \"{{server.environment.MAX_PLAYERS}}\",\n            \"game.visible\": \"{{server.environment.VISIBLE}}\",\n            \"game.gameProperties.disableThirdPerson\": \"{{server.environment.DISABLE_THIRD}}\",\n            \"game.gameProperties.fastValidation\": true,\n            \"game.gameProperties.battlEye\": \"{{server.environment.BATTLEYE}}\"\n        }\n    }\n}",
         "startup": "{\n    \"done\": \"Starting RPL server\"\n}",
@@ -168,7 +168,7 @@
                 "required",
                 "integer"
             ],
-            "sort": 13
+            "sort": 14
         },
         {
             "name": "[Advanced] Log FPS Interval",
@@ -181,6 +181,20 @@
                 "required",
                 "integer",
                 "min:0"
+            ],
+            "sort": 12
+        },
+        {
+            "name": "[Advanced] Log Timestamp Format",
+            "description": "Timestamp format of the server log files in profile/logs (console.log, script.log, error.log). datetime = date and time (recommended, makes logs of long-running servers easy to analyse), time = time of day only (game default), none = no timestamps. The panel console is not affected.",
+            "env_variable": "LOG_TIME",
+            "default_value": "datetime",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": [
+                "required",
+                "string",
+                "in:datetime,time,none"
             ],
             "sort": 11
         },
@@ -209,7 +223,7 @@
                 "nullable",
                 "string"
             ],
-            "sort": 12
+            "sort": 13
         }
     ]
 }

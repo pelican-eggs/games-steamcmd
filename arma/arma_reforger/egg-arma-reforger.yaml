@@ -1,0 +1,294 @@
+_comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL'
+meta:
+  version: PLCN_v3
+  update_url: null
+exported_at: '2026-12-18T01:43:38+00:00'
+name: 'Arma Reforger'
+author: red_thirten@yahoo.com
+uuid: 7c4dc3db-fac9-4d2d-8551-0c266e85cc50
+description: |-
+  Experience authentic Cold War combat and join friends in the struggle for a sprawling, 51 km²
+  mid-Atlantic island — or take on the role of Game Master and create your very own scenarios for
+  others to enjoy.
+icon: null
+tags:
+  - steamcmd
+features:
+  - steam_disk_space
+docker_images:
+  'ghcr.io/parkervcp/steamcmd:debian': 'ghcr.io/parkervcp/steamcmd:debian'
+file_denylist: {  }
+startup_commands:
+  Default: 'sed -i ''s/"true"/true/g; s/"false"/false/g'' config.json; ./ArmaReforgerServer -gproj ./addons/data/ArmaReforger.gproj -config ./config.json -profile ./profile -backendlog -nothrow -listScenarios -logStats $(({{LOG_INTERVAL}}*1000)) -logTime {{LOG_TIME}} -maxFPS {{MAX_FPS}} -addonTempDir ./tmp'
+config:
+  files:
+    config.json:
+      parser: json
+      find:
+        bindAddress: 0.0.0.0
+        bindPort: '{{server.allocations.default.port}}'
+        publicAddress: '{{server.allocations.default.ip}}'
+        publicPort: '{{server.allocations.default.port}}'
+        game.name: '{{server.environment.SERVER_NAME}}'
+        game.password: '{{server.environment.SERVER_PASS}}'
+        game.passwordAdmin: '{{server.environment.ADMIN_PASS}}'
+        game.scenarioId: '{{server.environment.SCENARIO_ID}}'
+        game.maxPlayers: '{{server.environment.MAX_PLAYERS}}'
+        game.visible: '{{server.environment.VISIBLE}}'
+        game.gameProperties.disableThirdPerson: '{{server.environment.DISABLE_THIRD}}'
+        game.gameProperties.fastValidation: true
+        game.gameProperties.battlEye: '{{server.environment.BATTLEYE}}'
+  startup:
+    done: 'Starting RPL server'
+  logs: {  }
+  stop: ^C
+scripts:
+  installation:
+    script: |-
+      #!/bin/bash
+
+      ## File: Pelican Arma Reforger Egg - egg-arma-reforger.json
+      ## Author: David Wolfe (Red-Thirten)
+      ## Date: 2024/11/28
+      ## License: MIT License
+      ## Image to install with is 'ghcr.io/parkervcp/installers:debian'
+
+      ## Download and install SteamCMD
+      export HOME=/mnt/server
+      cd /tmp
+      mkdir -p $HOME/steamcmd $HOME/steamapps
+      curl -sSL -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+      tar -xzvf steamcmd.tar.gz -C $HOME/steamcmd
+      cd $HOME/steamcmd
+
+      # Workaround for experimental
+      if [[ "${SRCDS_APPID}" == "1890870" ]]; then
+          WINDOWS_INSTALL="1"
+      fi
+
+      # SteamCMD fails otherwise for some reason, even running as root.
+      chown -R root:root /mnt
+
+      # Install/Verify game server using SteamCMD
+      ./steamcmd.sh +force_install_dir $HOME +login anonymous $( [[ "${WINDOWS_INSTALL}" == "1" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} +app_update 1007 $( [[ -z ${SRCDS_BETAID} ]] || printf %s "-beta ${SRCDS_BETAID}" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s "-betapassword ${SRCDS_BETAPASS}" ) validate +quit
+
+      # Set up 32 and 64 bit libraries
+      mkdir -p /mnt/server/.steam/sdk{32,64}
+      cp -v linux32/steamclient.so /mnt/server/.steam/sdk32/steamclient.so
+      cp -v linux64/steamclient.so /mnt/server/.steam/sdk64/steamclient.so
+
+      ## Arma Reforger setup
+      # Check for successful installation
+      if [[ ! -f "$HOME/ArmaReforgerServer" && ! -f "$HOME/ArmaReforgerServer.exe" ]]; then
+          echo -e "\n\nSteamCMD failed to install the Arma Reforger Dedicated Server!"
+          echo -e "\tTry reinstalling the server again.\n"
+          exit 1
+      fi
+
+      mkdir -p $HOME/profile $HOME/tmp
+
+      echo -e 'Creating default "config.json" configuration file...'
+      cat > $HOME/config.json << EOF
+      {
+      	"bindAddress": "0.0.0.0",
+      	"bindPort": ${SERVER_PORT},
+      	"publicAddress": "${SERVER_IP}",
+      	"publicPort": ${SERVER_PORT},
+      	"game": {
+      		"name": "${SERVER_NAME}",
+      		"password": "${SERVER_PASS}",
+      		"passwordAdmin": "${ADMIN_PASS}",
+      		"admins" : [],
+      		"scenarioId": "${SCENARIO_ID}",
+      		"maxPlayers": ${MAX_PLAYERS},
+      		"visible": ${VISIBLE},
+      		"gameProperties": {
+      			"serverMaxViewDistance": 1600,
+      			"serverMinGrassDistance": 50,
+      			"networkViewDistance": 1500,
+      			"disableThirdPerson": ${DISABLE_THIRD},
+      			"fastValidation": true,
+      			"battlEye": ${BATTLEYE},
+      			"VONDisableUI": false,
+      			"VONDisableDirectSpeechUI": false
+      		},
+      		"mods": []
+      	}
+      }
+      EOF
+
+      echo -e "\nArma Reforger Dedicated Server successfully installed!\n"
+    container: 'ghcr.io/parkervcp/installers:debian'
+    entrypoint: /bin/bash
+variables:
+  -
+    sort: 5
+    name: 'Admin Password'
+    description: ''
+    env_variable: ADMIN_PASS
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+      - 'max:32'
+  -
+    sort: 1
+    name: 'Automatic Updates'
+    description: 'Quickly checks for any server or mod updates on startup, and updates if necessary.'
+    env_variable: AUTO_UPDATE
+    default_value: 1
+    user_viewable: true
+    user_editable: true
+    rules:
+      - boolean
+  -
+    sort: 9
+    name: 'Disable Third Person'
+    description: ''
+    env_variable: DISABLE_THIRD
+    default_value: false
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:true,false'
+  -
+    sort: 8
+    name: 'Enable BattlEye'
+    description: 'Enables the anti-cheat engine on the server and requires all clients to be running it.'
+    env_variable: BATTLEYE
+    default_value: true
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:true,false'
+  -
+    sort: 3
+    name: 'Max Players'
+    description: 'Maximum number of players allowed to join the server.'
+    env_variable: MAX_PLAYERS
+    default_value: 32
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - integer
+      - 'between:1,256'
+  -
+    sort: 6
+    name: 'Scenario ID'
+    description: 'ID of scenario to run/play. Valid IDs can be viewed in the console upon startup of the server.'
+    env_variable: SCENARIO_ID
+    default_value: '{ECC61978EDCC2B5A}Missions/23_Campaign.conf'
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+  -
+    sort: 2
+    name: 'Server Name'
+    description: 'Name displayed in the server browser.'
+    env_variable: SERVER_NAME
+    default_value: 'Arma Reforger Server'
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'max:255'
+  -
+    sort: 4
+    name: 'Server Password'
+    description: |-
+      Password required for clients to enter before they can join the server. Leave empty to have no
+      password.
+    env_variable: SERVER_PASS
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+      - 'max:32'
+  -
+    sort: 7
+    name: 'Visible in Server Browser'
+    description: 'Set the visibility of the server in the Server Browser.'
+    env_variable: VISIBLE
+    default_value: true
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:true,false'
+  -
+    sort: 14
+    name: '[Advanced] Arma Reforger Dedicated Server App ID'
+    description: 'Used for installation and updates. Rarely needs to be changed.'
+    env_variable: SRCDS_APPID
+    default_value: 1874900
+    user_viewable: false
+    user_editable: false
+    rules:
+      - required
+      - integer
+  -
+    sort: 12
+    name: '[Advanced] Log FPS Interval'
+    description: 'How often (in seconds) to log the FPS and other debug stats to the console. Set to 0 to disable.'
+    env_variable: LOG_INTERVAL
+    default_value: 0
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - integer
+      - 'min:0'
+  -
+    sort: 10
+    name: '[Advanced] Max FPS'
+    description: 'Sets a maximum FPS limit for the server, saving performance in some cases. Leave empty for no limit.'
+    env_variable: MAX_FPS
+    default_value: 120
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - integer
+      - 'gt:0'
+  -
+    sort: 13
+    name: '[Repair] Validate Server Files'
+    description: |-
+      "true" to enable; empty to disable. Validates all server files when Automatic Updates is enabled.
+      Note: This will significantly increase server startup times, so it is recommended to only enable
+      this when needed.
+    env_variable: VALIDATE
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+  -
+    sort: 11
+    name: '[Advanced] Log Timestamp Format'
+    description: |-
+      Timestamp format of the server log files in profile/logs (console.log, script.log, error.log).
+      datetime = date and time (recommended, makes logs of long-running servers easy to analyse), time =
+      time of day only (game default), none = no timestamps. The panel console is not affected.
+    env_variable: LOG_TIME
+    default_value: datetime
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:datetime,time,none'

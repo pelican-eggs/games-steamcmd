@@ -1,0 +1,253 @@
+_comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL'
+meta:
+  version: PLCN_v3
+  update_url: 'https://raw.githubusercontent.com/pelican-eggs/pelican-steamcmd/refs/heads/main/star_rupture/egg-star-rupture.yaml'
+exported_at: '2026-12-29T15:20:37+00:00'
+name: StarRupture
+author: volyzos@gmail.com
+uuid: b6d7c9fa-5726-4048-9edf-107d171ffc6e
+description: |-
+  StarRupture is a first-person open world base-building game with advanced combat and tons of
+  exploration. Play alone or in a group on this sublime and ever-changing planet, extract and manage
+  resources, create your complex industrial system and fight off hordes of alien monsters. Developed
+  by Creepy Jar.
+icon: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDADUlKC8oITUvKy88OTU/UIVXUElJUKN1e2GFwarLyL6qurfV8P//1eL/5re6////////////zv//////////////2wBDATk8PFBGUJ1XV53/3Lrc////////////////////////////////////////////////////////////////////wAARCADXAcwDAREAAhEBAxEB/8QAGQAAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QANhAAAQMDAwIFAgUDBAMBAAAAAQACEQMSITFBUQRhEyJxgZEyoRQjQlJiscHRBTNykqLw8VP/xAAYAQEBAQEBAAAAAAAAAAAAAAAAAQIDBP/EACERAQEBAAIDAQADAQEAAAAAAAABEQIhEjFBUQMiYXFC/9oADAMBAAIRAxEAPwDVcHYQgcIGAUBlAwUFAoyeEBAUOxYENFgQ0WJpotRdACJpwmhQoCEDhUABQ1YlGVDIXTjtnaAkLOwC1oArxDAyknYHaK8qRI5UlVQ0WmRIVCuQNqBbqgkEoAmFETMlUVCA2UBCCTOysSlaSrqYLeSmrhwBsgV3CYJJRGTnk6KomFUFpQDhGEVMIFCAjsgLUFBsoLbTjUqauNGt7KKZCBEIFhBmvM9AwgABygr3RBCAgoqhKIcImi3uhogqB5QCBoBEMIH7Ig9lQQmGmAmBqoa3OhLliztYAUlMAKsqKla0ScmFn3VEfZWIIMErUAwTlUqoVQDAQI4QIKhnTCDLMqo0BnVQMHZQNBJKoWd0QpCqETKBEgKms3OJ9FU1ICIeiBF3CKlAQgIQUGzsgttPlTVxYHCgoNU1TRShBJHKqCUGAdIXnx6CuQF6YAOTBQcpgdyGGHphiw8ImKDkTBIRMPCAkKAgIC0oaCIQKSi4d54V1MF/ZUww9DDDgrrOGM5V+BFSiZBMcKNKCIey3PSFIGZSQBOwIk6KwDXC0yZ5VQQ3lUVcEEg7zIOiAPdAAKhyoFgqoY9EARKgXqqiS4DRUQSSqgEogPZBMIFCqAmNEVKBQgcIGGkqGLbT5TVxYHCihAwoHKKYCCXugJCsnPhVlneqJGi8z1BBKocIGFA0DhADCCgVAwUFB3dExQd3UTDuTExQcCjOKjGVc61EwOEXQWK4ulYrhp2piaAJ9FRYViIJLja33PCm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'
+tags: {  }
+features:
+  - steam_disk_space
+docker_images:
+  'SteamCMD Proton': 'ghcr.io/pelican-eggs/steamcmd:proton'
+file_denylist: {  }
+startup_commands:
+  Default: 'if [ "{{DISABLE_REMOTE_CONTROL}}" = "1" ]; then RC_FLAGS="-RCWebControlDisable -RCWebInterfaceDisable"; else RC_FLAGS=""; fi; proton run ./StarRupture/Binaries/Win64/StarRuptureServerEOS-Win64-Shipping.exe -Log -Port={{SERVER_PORT}} -QueryPort={{QUERY_PORT}} $RC_FLAGS {{EXTRA_FLAGS}} & SR_PID=$!; tail -c0 -F ./StarRupture/Saved/Logs/StarRupture.log --pid=$SR_PID'
+config:
+  files:
+    DSSettings.txt:
+      parser: json
+      find:
+        SessionName: '{{server.environment.DSS_SERVER_NAME}}'
+        SaveGameInterval: '{{server.environment.DSS_SAVE_INTERVAL}}'
+        StartNewGame: '{{server.environment.DSS_CREATE_NEW_GAME}}'
+        LoadSavedGame: '{{server.environment.DSS_LOAD_SAVED_GAME}}'
+        SaveGameName: '{{server.environment.DSS_SAVE_FILE_NAME}}'
+  startup:
+    done: 'LogCommonSession: OnUpdateSessionComplete(SessionName: GameSession, bWasSuccessful: true'
+  logs: {  }
+  stop: ^C
+scripts:
+  installation:
+    script: |-
+      #!/bin/bash
+      # StarRupture Dedicated Server Installation Script
+      # Server Files: /mnt/server
+      # Image to install with is 'ghcr.io/parkervcp/installers:debian'
+
+      echo "-----------------------------------------"
+      echo "StarRupture Dedicated Server Installer"
+      echo "Proton Version"
+      echo "-----------------------------------------"
+
+      ## Set Steam user for anonymous login
+      if [[ "${STEAM_USER}" == "" ]] || [[ "${STEAM_PASS}" == "" ]]; then
+          echo -e "Steam user is not set.\n"
+          echo -e "Using anonymous user.\n"
+          STEAM_USER=anonymous
+          STEAM_PASS=""
+          STEAM_AUTH=""
+      else
+          echo -e "User set to ${STEAM_USER}"
+      fi
+
+      ## Download and install SteamCMD
+      echo "-----------------------------------------"
+      echo "Installing SteamCMD..."
+      echo "-----------------------------------------"
+      cd /tmp
+      mkdir -p /mnt/server/steamcmd
+      curl -sSL -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+      tar -xzvf steamcmd.tar.gz -C /mnt/server/steamcmd
+      mkdir -p /mnt/server/steamapps
+      cd /mnt/server/steamcmd
+
+      # SteamCMD fails otherwise for some reason, even running as root.
+      chown -R root:root /mnt/server
+      export HOME=/mnt/server
+
+      ## Bootstrap SteamCMD self-update
+      ./steamcmd.sh +quit || true
+
+      ## Install game server using SteamCMD
+      echo "-----------------------------------------"
+      echo "Installing StarRupture Dedicated Server..."
+      echo "-----------------------------------------"
+      ./steamcmd.sh +force_install_dir /mnt/server +login ${STEAM_USER} ${STEAM_PASS} ${STEAM_AUTH} $( [[ "${WINDOWS_INSTALL}" == "1" ]] && printf %s '+@sSteamCmdForcePlatformType windows' ) +app_update ${SRCDS_APPID} $( [[ -z ${SRCDS_BETAID} ]] || printf %s "-beta ${SRCDS_BETAID}" ) $( [[ -z ${SRCDS_BETAPASS} ]] || printf %s "-betapassword ${SRCDS_BETAPASS}" ) validate +quit
+
+      ## Set up 32 bit libraries
+      mkdir -p /mnt/server/.steam/sdk32
+      cp -v linux32/steamclient.so ../.steam/sdk32/steamclient.so
+
+      ## Set up 64 bit libraries
+      mkdir -p /mnt/server/.steam/sdk64
+      cp -v linux64/steamclient.so ../.steam/sdk64/steamclient.so
+
+      ## create DSSettings.txt
+      if [ ! -f /mnt/server/DSSettings.txt ]; then
+          echo "Creating default DSSettings.txt"
+          cat << EOF > /mnt/server/DSSettings.txt
+          {
+              "SessionName": "StarRuptureServer",
+              "SaveGameInterval": "300",
+              "StartNewGame": "false",
+              "LoadSavedGame": "true",
+              "SaveGameName": "AutoSave0.sav"
+          }
+      EOF
+      fi
+
+      ## Installation complete
+      echo "-----------------------------------------"
+      echo "Installation completed!"
+      echo "-----------------------------------------"
+    container: 'ghcr.io/pelican-eggs/installers:debian'
+    entrypoint: bash
+variables:
+  -
+    name: 'Auto Update'
+    description: 'Automatically update the server on startup.'
+    env_variable: AUTO_UPDATE
+    default_value: 1
+    user_viewable: true
+    user_editable: true
+    rules:
+      - boolean
+    sort: 3
+  -
+    name: 'Beta Branch'
+    description: |-
+      Optional: Set to a beta branch name to install a beta version of the server. Leave empty for the
+      default public branch (v.0.3.5_for_ds is deprecated since Hotfix 0.4.1).
+    env_variable: SRCDS_BETAID
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 7
+  -
+    name: 'Create new game'
+    description: "DSSettings option to force the creation of a new game. (Must be the opposite of Load saved game)\r\nOnce a game and a save is created, you have to disable create game and load game instead to avoid\nproblems"
+    env_variable: DSS_CREATE_NEW_GAME
+    default_value: true
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:true,false'
+    sort: 8
+  -
+    name: 'Disable Remote Control Web API'
+    description: |-
+      Recommended (1): Appends -RCWebControlDisable -RCWebInterfaceDisable to mitigate the unauthenticated
+      Remote Control HTTP vulnerability. Set to 0 only if you need the in-game Server Manager behind a
+      firewalled TCP port.
+    env_variable: DISABLE_REMOTE_CONTROL
+    default_value: 1
+    user_viewable: true
+    user_editable: true
+    rules:
+      - boolean
+    sort: 11
+  -
+    name: 'Extra Launch Flags'
+    description: 'Optional additional command-line flags passed to the server binary (e.g. -multihome=0.0.0.0).'
+    env_variable: EXTRA_FLAGS
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 12
+  -
+    name: 'Game Save interval'
+    description: 'Time between automatic saves in seconds'
+    env_variable: DSS_SAVE_INTERVAL
+    default_value: 300
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - numeric
+    sort: 9
+  -
+    name: 'Load saved game'
+    description: 'DSSettings option to load an existing save. (Must be the opposite of Create new game)'
+    env_variable: DSS_LOAD_SAVED_GAME
+    default_value: false
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:true,false'
+    sort: 6
+  -
+    name: 'Query Port'
+    description: 'Steam query port for server browser. May not be required for EOS-based servers.'
+    env_variable: QUERY_PORT
+    default_value: 27015
+    user_viewable: true
+    user_editable: false
+    rules:
+      - required
+      - numeric
+      - 'between:1024,65535'
+    sort: 4
+  -
+    name: 'Save filename'
+    description: "The save file filename on the disk. Useful if you create/import multiple saves and want to load a\nspecific one.\r\n(Must end with .sav)"
+    env_variable: DSS_SAVE_FILE_NAME
+    default_value: AutoSave0.sav
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+    sort: 10
+  -
+    name: 'Server Name'
+    description: 'The display name / session name of your server (max 20 characters).'
+    env_variable: DSS_SERVER_NAME
+    default_value: 'StarRupture Server'
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'max:20'
+    sort: 5
+  -
+    name: 'Steam App ID'
+    description: 'The Steam App ID for StarRupture Dedicated Server. Do not change.'
+    env_variable: SRCDS_APPID
+    default_value: 3809400
+    user_viewable: false
+    user_editable: false
+    rules:
+      - required
+      - string
+      - 'in:3809400'
+    sort: 1
+  -
+    name: 'Windows Install'
+    description: 'Required for Windows game server installation via SteamCMD.'
+    env_variable: WINDOWS_INSTALL
+    default_value: 1
+    user_viewable: false
+    user_editable: false
+    rules:
+      - required
+      - 'in:1'
+    sort: 2

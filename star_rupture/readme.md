@@ -7,10 +7,16 @@ StarRupture is a first-person open world base-building game with advanced combat
 
 ## Required Ports
 
-|Port|default|          |
-|----|-------|----------|
-|7777|Game| madatory |
-|27015|ServerQuery| optional |
+| Port  | Protocol     | Default     | Notes     |
+|-------|--------------|-------------|-----------|
+| 7777  | **UDP only** | Game        | mandatory |
+| 27015 | UDP          | ServerQuery | optional  |
+
+> [!IMPORTANT]
+> **Security & Hotfix 0.4.1 (Update 3: Custom Game):**
+> - **UDP only:** Do **not** forward the game port over TCP. Forward **UDP only** to prevent external access to the Unreal Engine Remote Control HTTP interface.
+> - **Remote Control Mitigation:** `DISABLE_REMOTE_CONTROL` is enabled (`1`) by default, passing `-RCWebControlDisable -RCWebInterfaceDisable`. Set it to `0` only if you need the in-game Server Manager behind a firewalled TCP port.
+> - **Branch Note:** Since Hotfix 0.4.1, Dedicated Servers run on the **default public branch** (`SRCDS_APPID=3809400`). The temporary `v.0.3.5_for_ds` client beta branch has been disabled — leave `SRCDS_BETAID` empty and ensure clients are on the Default Public Version.
 
 ## Installing the server
 
@@ -42,9 +48,9 @@ Set the "load saved game" variable to **true** while setting the "create new gam
 5. Use the Files explorer of the pterodactyl/pelican server and create a file named "Password.json" in the server root
 6. Paste the json content into the file
 
-**Launch the game an enjoy !**
+**Launch the game and enjoy!**
 
 > [!IMPORTANT]
 > Keep in mind that the game is still in EARLY ACCESS
-> All the necessary debugging informations are available in this discussion: [https://steamcommunity.com/app/1631270/discussions/0/684116375920420939](https://steamcommunity.com/app/1631270/discussions/0/684116375920420939)
+> All the necessary debugging information is available in this discussion: [https://steamcommunity.com/app/1631270/discussions/0/684116375920420939](https://steamcommunity.com/app/1631270/discussions/0/684116375920420939)
 > You can also read the dedicated page in this unofficial wiki: https://wiki.starrupture-utilities.com/en/dedicated-server

@@ -97,6 +97,7 @@
 * [Rust](rust)
   * [Autowipe](rust/rust_autowipe)
   * [Staging](rust/rust_staging)
+* [s&box](sbox)
 * [Satisfactory](satisfactory)
 * [SCP: Secret Laboratory](scpsl)
   * [Dedicated](scpsl/dedicated)

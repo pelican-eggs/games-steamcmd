@@ -1,0 +1,204 @@
+_comment: 'DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PANEL'
+meta:
+  version: PLCN_v3
+  update_url: 'https://raw.githubusercontent.com/pelican-eggs/games-steamcmd/refs/heads/main/sbox/egg-sbox.yaml'
+exported_at: '2026-12-19T00:31:18+00:00'
+name: 's&box'
+author: red_thirten@yahoo.com
+uuid: 4d1904a1-5fbd-47fa-ad61-de164f394c8c
+description: "A sandbox game from the people who made Garry's Mod."
+icon: 'data:image/png;base64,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'
+tags:
+  - steamcmd
+features:
+  - steam_disk_space
+docker_images:
+  'SteamCMD (Ubuntu)': 'ghcr.io/pelican-eggs/steamcmd:ubuntu'
+file_denylist: {  }
+startup_commands:
+  Default: './sbox-server +game {{GAME_PACKAGE}} {{MAP_PACKAGE}} +hostname "{{SERVER_NAME}}" +sv_password "{{SERVER_PASSWORD}}" +port {{SERVER_PORT}} +net_query_port {{QUERY_PORT}} +net_game_server_token {{STEAM_ACC}} +host_workshop_collection {{WORKSHOP_ID}}'
+config:
+  files: {  }
+  startup:
+    done: 'Server started!'
+  logs: {  }
+  stop: ^C
+scripts:
+  installation:
+    script: |
+      #!/bin/bash
+
+      ## File: s&box Egg - egg-sbox.yaml
+      ## Authors: David Wolfe (Red-Thirten)
+      ## Date: 2026/12/18
+      ## License: MIT License
+      ## Image to install with is 'ghcr.io/pelican-eggs/installers:debian'
+
+      # Download and install SteamCMD
+      export HOME=/mnt/server
+      cd /tmp
+      mkdir -p $HOME/steamcmd $HOME/steamapps
+      curl -sSL -o steamcmd.tar.gz https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz
+      tar -xzvf steamcmd.tar.gz -C $HOME/steamcmd
+      cd $HOME/steamcmd
+
+      # SteamCMD fails otherwise for some reason, even running as root.
+      # This is changed at the end of the install process anyways.
+      chown -R root:root /mnt
+
+      # Install/Verify game server using SteamCMD
+      ./steamcmd.sh +force_install_dir $HOME +login anonymous +app_update ${STEAMCMD_APPID} $( [[ -n ${STEAMCMD_BETAID} ]] && printf %s "-beta ${STEAMCMD_BETAID}" ) validate +quit
+      if [[ ! -f $HOME/sbox-server ]]; then
+          echo -e "\n[Error] SteamCMD has failed to install the s&box dedicated server! (App ID: ${SRCDS_APPID})"
+          echo -e "\tPlease try installing the server again."
+          exit 1
+      fi
+
+      # Set up 32 and 64 bit libraries
+      mkdir -p $HOME/.steam/sdk{32,64}
+      cp -v linux32/steamclient.so $HOME/.steam/sdk32/steamclient.so
+      cp -v linux64/steamclient.so $HOME/.steam/sdk64/steamclient.so
+
+      # Create default config files if they are missing
+      # mounts.json
+      cd $HOME/config
+      if [[ ! -f mounts.json ]]; then
+          cat > mounts.json <<EOF
+      {
+        "gmod": {
+          "Enabled": false,
+          "Path": "/gmod"
+        }
+      }
+      EOF
+      fi
+      # workshop.json
+      if [[ ! -f workshop.json ]]; then
+          cat > workshop.json <<EOF
+      []
+      EOF
+      fi
+
+      echo -e "\ns&box Successfully Installed!"
+    container: 'ghcr.io/pelican-eggs/installers:debian'
+    entrypoint: /bin/bash
+variables:
+  -
+    name: 'Automatic Updates'
+    description: 'Checks for any server updates on startup, and updates if necessary.'
+    env_variable: AUTO_UPDATE
+    default_value: 1
+    user_viewable: true
+    user_editable: true
+    rules:
+      - boolean
+    sort: 2
+  -
+    name: 'Game Package'
+    description: |-
+      The game package to load. To load a local project, enter the path to its `.sbproj` file (eg.
+      `~/projects/mygame/mygame.sbproj`).
+    env_variable: GAME_PACKAGE
+    default_value: facepunch.sandbox
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+    sort: 5
+  -
+    name: 'Map Package'
+    description: '[Optional] Map package to load with the Game Package.'
+    env_variable: MAP_PACKAGE
+    default_value: facepunch.flatgrass
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 6
+  -
+    name: 'Server Name'
+    description: 'The server title that players will see.'
+    env_variable: SERVER_NAME
+    default_value: 'My Dedicated Server'
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+    sort: 3
+  -
+    name: 'Server Password'
+    description: '[Optional] Password requested by the server for users to connect. Leave empty for no password.'
+    env_variable: SERVER_PASSWORD
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 4
+  -
+    name: 'Steam GSL Token'
+    description: |-
+      [Optional] A Steam Game Server Login (GSL) token gives the server a persistent Steam ID across
+      restarts, allowing users to favorite your server. You can obtain one here (use App ID 590830):
+      https://steamcommunity.com/dev/managegameservers
+    env_variable: STEAM_ACC
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+      - alpha_num
+      - 'size:32'
+    sort: 8
+  -
+    name: 'Workshop ID'
+    description: '[Optional] The ID of a workshop collection to load (ie. the numbers at the end of its URL).'
+    env_variable: WORKSHOP_ID
+    default_value: ''
+    user_viewable: true
+    user_editable: true
+    rules:
+      - nullable
+      - string
+    sort: 7
+  -
+    name: '[Advanced] Server Branch'
+    description: 'Which branch of s&box server to install. Use `public` for the main branch.'
+    env_variable: STEAMCMD_BETAID
+    default_value: public
+    user_viewable: true
+    user_editable: true
+    rules:
+      - required
+      - string
+      - 'in:public,staging'
+    sort: 9
+  -
+    name: '[Host] Query Port'
+    description: 'The port used to query server information such as player count, current map, etc.'
+    env_variable: QUERY_PORT
+    default_value: 27016
+    user_viewable: true
+    user_editable: false
+    rules:
+      - required
+      - integer
+      - 'between:1024,65535'
+    sort: 1
+  -
+    name: '[System] Dedicated Server App ID'
+    description: 'Steam App ID used for installation and updates.'
+    env_variable: SRCDS_APPID
+    default_value: 1892930
+    user_viewable: false
+    user_editable: false
+    rules:
+      - required
+      - integer
+      - 'in:1892930'
+    sort: 10

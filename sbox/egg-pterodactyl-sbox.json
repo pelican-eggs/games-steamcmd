@@ -1,0 +1,134 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-19T00:31:18+00:00",
+    "name": "s&box",
+    "author": "red_thirten@yahoo.com",
+    "description": "A sandbox game from the people who made Garry's Mod.",
+    "features": [
+        "steam_disk_space"
+    ],
+    "docker_images": {
+        "SteamCMD (Ubuntu)": "ghcr.io\/pelican-eggs\/steamcmd:ubuntu"
+    },
+    "file_denylist": [],
+    "startup": ".\/sbox-server +game {{GAME_PACKAGE}} {{MAP_PACKAGE}} +hostname \"{{SERVER_NAME}}\" +sv_password \"{{SERVER_PASSWORD}}\" +port {{SERVER_PORT}} +net_query_port {{QUERY_PORT}} +net_game_server_token {{STEAM_ACC}} +host_workshop_collection {{WORKSHOP_ID}}",
+    "config": {
+        "files": "{}",
+        "startup": "{\n    \"done\": \"Server started!\"\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!\/bin\/bash\n\n## File: s&box Egg - egg-sbox.yaml\n## Authors: David Wolfe (Red-Thirten)\n## Date: 2026\/12\/18\n## License: MIT License\n## Image to install with is 'ghcr.io\/pelican-eggs\/installers:debian'\n\n# Download and install SteamCMD\nexport HOME=\/mnt\/server\ncd \/tmp\nmkdir -p $HOME\/steamcmd $HOME\/steamapps\ncurl -sSL -o steamcmd.tar.gz https:\/\/steamcdn-a.akamaihd.net\/client\/installer\/steamcmd_linux.tar.gz\ntar -xzvf steamcmd.tar.gz -C $HOME\/steamcmd\ncd $HOME\/steamcmd\n\n# SteamCMD fails otherwise for some reason, even running as root.\n# This is changed at the end of the install process anyways.\nchown -R root:root \/mnt\n\n# Install\/Verify game server using SteamCMD\n.\/steamcmd.sh +force_install_dir $HOME +login anonymous +app_update ${STEAMCMD_APPID} $( [[ -n ${STEAMCMD_BETAID} ]] && printf %s \"-beta ${STEAMCMD_BETAID}\" ) validate +quit\nif [[ ! -f $HOME\/sbox-server ]]; then\n    echo -e \"\\n[Error] SteamCMD has failed to install the s&box dedicated server! (App ID: ${SRCDS_APPID})\"\n    echo -e \"\\tPlease try installing the server again.\"\n    exit 1\nfi\n\n# Set up 32 and 64 bit libraries\nmkdir -p $HOME\/.steam\/sdk{32,64}\ncp -v linux32\/steamclient.so $HOME\/.steam\/sdk32\/steamclient.so\ncp -v linux64\/steamclient.so $HOME\/.steam\/sdk64\/steamclient.so\n\n# Create default config files if they are missing\n# mounts.json\ncd $HOME\/config\nif [[ ! -f mounts.json ]]; then\n    cat > mounts.json <<EOF\n{\n  \"gmod\": {\n    \"Enabled\": false,\n    \"Path\": \"\/gmod\"\n  }\n}\nEOF\nfi\n# workshop.json\nif [[ ! -f workshop.json ]]; then\n    cat > workshop.json <<EOF\n[]\nEOF\nfi\n\necho -e \"\\ns&box Successfully Installed!\"\n",
+            "container": "ghcr.io\/pelican-eggs\/installers:debian",
+            "entrypoint": "\/bin\/bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "[Host] Query Port",
+            "description": "The port used to query server information such as player count, current map, etc.",
+            "env_variable": "QUERY_PORT",
+            "default_value": "27016",
+            "user_viewable": true,
+            "user_editable": false,
+            "rules": "required|integer|between:1024,65535",
+            "field_type": "text"
+        },
+        {
+            "name": "Automatic Updates",
+            "description": "Checks for any server updates on startup, and updates if necessary.",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "1",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Name",
+            "description": "The server title that players will see.",
+            "env_variable": "SERVER_NAME",
+            "default_value": "My Dedicated Server",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Server Password",
+            "description": "[Optional] Password requested by the server for users to connect. Leave empty for no password.",
+            "env_variable": "SERVER_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Game Package",
+            "description": "The game package to load. To load a local project, enter the path to its `.sbproj` file (eg. `~\/projects\/mygame\/mygame.sbproj`).",
+            "env_variable": "GAME_PACKAGE",
+            "default_value": "facepunch.sandbox",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Map Package",
+            "description": "[Optional] Map package to load with the Game Package.",
+            "env_variable": "MAP_PACKAGE",
+            "default_value": "facepunch.flatgrass",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Workshop ID",
+            "description": "[Optional] The ID of a workshop collection to load (ie. the numbers at the end of its URL).",
+            "env_variable": "WORKSHOP_ID",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Steam GSL Token",
+            "description": "[Optional] A Steam Game Server Login (GSL) token gives the server a persistent Steam ID across restarts, allowing users to favorite your server. You can obtain one here (use App ID 590830): https:\/\/steamcommunity.com\/dev\/managegameservers",
+            "env_variable": "STEAM_ACC",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|alpha_num|size:32",
+            "field_type": "text"
+        },
+        {
+            "name": "[Advanced] Server Branch",
+            "description": "Which branch of s&box server to install. Use `public` for the main branch.",
+            "env_variable": "STEAMCMD_BETAID",
+            "default_value": "public",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|in:public,staging",
+            "field_type": "text"
+        },
+        {
+            "name": "[System] Dedicated Server App ID",
+            "description": "Steam App ID used for installation and updates.",
+            "env_variable": "SRCDS_APPID",
+            "default_value": "1892930",
+            "user_viewable": false,
+            "user_editable": false,
+            "rules": "required|integer|in:1892930",
+            "field_type": "text"
+        }
+    ]
+}
